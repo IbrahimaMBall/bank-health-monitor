@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_bank_quarterly
+    description: One row per bank per quarter with core financials and ratios.
+    columns:
+      - name: bank_quarter_key
+        data_tests:
+          - unique
+          - not_null
+      - name: total_assets
+        data_tests:
+          - not_null
+      - name: net_income
+        data_tests:
+          - not_null
