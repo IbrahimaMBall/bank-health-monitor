@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_sec__bank_line_items
+    description: One row per bank, quarter and standardized line item.
+    columns:
+      - name: line_item_key
+        data_tests:
+          - unique
+          - not_null
