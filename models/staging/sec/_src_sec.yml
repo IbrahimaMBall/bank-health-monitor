@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: sec
+    database: raw
+    schema: sec
+    tables:
+      - name: sub
+        description: One row per SEC filing (10-K or 10-Q) for the 7 banks.
+        columns:
+          - name: adsh
+            data_tests:
+              - unique
+              - not_null
+      - name: num
+        description: Every number reported in those filings, including segment breakdowns.
+        columns:
+          - name: adsh
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('sec', 'sub')
+                    field: adsh
