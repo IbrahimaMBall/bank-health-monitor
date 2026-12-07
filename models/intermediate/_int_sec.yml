@@ -8,3 +8,10 @@ models:
         data_tests:
           - unique
           - not_null
+  - name: int_sec__bank_quarterly_line_items
+    description: One row per bank, calendar quarter and line item. Q4 income is derived as full year minus nine months.
+    columns:
+      - name: quarterly_line_item_key
+        data_tests:
+          - unique
+          - not_null
