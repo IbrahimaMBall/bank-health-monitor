@@ -2,15 +2,30 @@ version: 2
 
 models:
   - name: fct_bank_quarterly
-    description: One row per bank per quarter with core financials and ratios.
+    description: One row per bank per quarter with core financials and ratios. The main table for analysis and the dashboard.
     columns:
       - name: bank_quarter_key
+        description: Unique key of bank and period end date.
         data_tests:
           - unique
           - not_null
       - name: total_assets
+        description: Total assets at quarter end, in USD.
         data_tests:
           - not_null
+      - name: total_equity
+        description: Total equity including noncontrolling interests, in USD. Used for the balance sheet check.
+      - name: shareholders_equity
+        description: Equity attributable to the parent company, in USD. Used for ROE.
       - name: net_income
+        description: Net income for the quarter, in USD. Q4 is derived.
         data_tests:
           - not_null
+      - name: total_revenue
+        description: Net interest income plus noninterest income, in USD. Calculated the same way for every bank.
+      - name: efficiency_ratio
+        description: Noninterest expense divided by total revenue. Lower is better.
+      - name: roa_annualized
+        description: Net income times 4, divided by average total assets over the quarter.
+      - name: roe_annualized
+        description: Net income times 4, divided by average shareholders' equity over the quarter.

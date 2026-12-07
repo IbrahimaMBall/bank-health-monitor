@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_sec__submissions
+    description: One row per 10-K or 10-Q filing for the 7 banks. Dates typed and columns renamed.
+    columns:
+      - name: accession_number
+        description: SEC accession number, the unique ID of each filing.
+        data_tests:
+          - unique
+          - not_null
+      - name: cik
+        description: SEC Central Index Key, the unique ID of each company.
+      - name: form_type
+        description: 10-K (annual report) or 10-Q (quarterly report).
+      - name: period_end_date
+        description: Last day of the period the filing covers.
+
+  - name: stg_sec__numbers
+    description: Every value reported in the filings, deduplicated. Includes segment and entity breakdowns.
+    columns:
+      - name: accession_number
+        description: Links each value to its filing in stg_sec__submissions.
+      - name: tag
+        description: XBRL tag naming the reported concept, such as Assets or NetIncomeLoss.
+      - name: quarters_covered
+        description: 0 = point in time (balance sheet), 1 = one quarter, 3 = nine months year to date, 4 = full year.
+      - name: is_consolidated
+        description: True when the value is the company-wide total, not a segment or entity breakdown.
+      - name: value
+        description: Reported amount in the unit shown in the unit column.

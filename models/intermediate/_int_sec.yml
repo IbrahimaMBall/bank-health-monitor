@@ -2,16 +2,25 @@ version: 2
 
 models:
   - name: int_sec__bank_line_items
-    description: One row per bank, quarter and standardized line item.
+    description: Consolidated values mapped to standard line items through the tag_mapping seed. One row per bank, period, line item and period length.
     columns:
       - name: line_item_key
+        description: Unique key of bank, period end date, line item and quarters covered.
         data_tests:
           - unique
           - not_null
+      - name: line_item
+        description: Standard line item name, such as total_assets or net_income.
+      - name: priority
+        description: Tag preference from the seed. The lowest number wins when a bank reports more than one matching tag.
+
   - name: int_sec__bank_quarterly_line_items
-    description: One row per bank, calendar quarter and line item. Q4 income is derived as full year minus nine months.
+    description: One row per bank, calendar quarter and line item. Q4 income is derived as full year minus nine months year to date.
     columns:
       - name: quarterly_line_item_key
+        description: Unique key of bank, period end date and line item.
         data_tests:
           - unique
           - not_null
+      - name: value_source
+        description: reported when the value comes straight from a filing, derived when it was calculated (Q4 income).
