@@ -13,6 +13,7 @@ A dbt project on Snowflake that turns raw SEC filings into clean, tested quarter
 - Is each balance sheet getting stronger or weaker?
 
 ## Architecture
+<img width="1124" alt="dbt lineage: SEC sources and tag mapping seed flow through staging and intermediate models into fct_bank_quarterly" src="https://github.com/user-attachments/assets/7e81b2ab-0e9c-43aa-afd4-077076c31648" />
 
 ```
 SEC Financial Statement Data Sets (quarterly zips)
