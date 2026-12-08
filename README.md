@@ -1,4 +1,5 @@
 # Bank Health Monitor
+**[View the live dashboard on Tableau Public](https://public.tableau.com/app/profile/ibrahima.ball/viz/BankHealthMonitor/BankHealthMonitor)**
 
 A dbt project on Snowflake that turns raw SEC filings into clean, tested quarterly financials for the 7 largest U.S. banks.
 
