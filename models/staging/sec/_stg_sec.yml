@@ -29,3 +29,17 @@ models:
         description: True when the value is the company-wide total, not a segment or entity breakdown.
       - name: value
         description: Reported amount in the unit shown in the unit column.
+  - name: stg_sec__risk_factors
+    description: "One row per risk-factor paragraph with its AI-assigned category."
+    columns:
+      - name: paragraph_id
+        data_tests: [unique, not_null]
+      - name: risk_category_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+                quote: false
+      - name: cik
+        data_tests: [not_null]
