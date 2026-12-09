@@ -22,3 +22,5 @@ sources:
                   arguments:
                     to: source('sec', 'sub')
                     field: adsh
+      - name: risk_factors
+        description: "10-K Item 1A paragraphs classified into 9 risk categories by Claude Sonnet (see ai/)."              
